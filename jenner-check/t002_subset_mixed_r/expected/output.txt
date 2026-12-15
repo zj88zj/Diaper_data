@@ -1,0 +1,321 @@
+                                                                                 The Jenner System                                                                                 1
+
+
+------------------------------------------------------------------------------------- spot=1 -------------------------------------------------------------------------------------
+                                                                                The Mixed Procedure
+                                                                                 Model Information               
+
+                                                                   Data Set                           WORK.SUBSET
+                                                                   Dependent Variable                           r
+                                                                   Covariance Structure       Variance Components
+                                                                   Subject Effect                        panelist
+                                                                   Estimation Method                         REML
+                                                                   Residual Variance Method               Profile
+                                                                   Fixed Effects SE Method          Kenward-Roger
+                                                                   Degrees of Freedom Method        Kenward-Roger
+
+                                                                              Class Level Information            
+
+                                                                   Class             Levels  Values              
+                                                                   --------------  --------  --------------------
+                                                                   panelist              10  1 2 3 4 5 6 7 8 9 10
+                                                                   bm_consistency         3  pasty soft runny    
+                                                                   bm_size                2  small large         
+                                                                   jar_nojar              2  jar nojar           
+                                                                   baby_gender            2  M F                 
+                                                                   diaper_size            2  3 4                 
+
+                                                                                     Dimensions            
+
+                                                                         Covariance Parameters            2
+                                                                         Columns in X                    12
+                                                                         Columns in Z per Subject         1
+                                                                         Subjects                        10
+                                                                         Max Obs per Subject              2
+
+                                                                              Number of Observations          
+
+                                                                     Number of Observations Read            20
+                                                                     Number of Observations Used            20
+                                                                     Number of Observations Not Used         0
+
+                                                                                 Iteration History                 
+
+                                                                Iteration  Evaluations  -2 Res Log Like   Criterion
+                                                                ---------  -----------  ---------------  ----------
+                                                                        0            1     102.33104080            
+                                                                        1            2     100.45390755  0.00003878
+                                                                        2            1     100.45237936  0.00000008
+                                                                        3            1     100.45237627  0.00000000
+
+                                                                             Convergence criteria met.
+
+
+                                                                           Covariance Parameter Estimates
+
+                                                                           Cov Parm   Subject   Estimate
+                                                                           ---------  --------  --------
+                                                                           Intercept  panelist   32.5049
+                                                                           Residual              34.0322
+
+                                                                                   Fit Statistics          
+
+                                                                         -2 Res Log Likelihood        100.5
+                                                                         AIC (Smaller is Better)      104.5
+                                                                         AICC (Smaller is Better)     105.7
+                                                                         BIC (Smaller is Better)      105.1
+
+                                                                           Type 3 Tests of Fixed Effects             
+
+                                                               Effect            Num DF    Den DF   F Value    Pr > F
+                                                               --------------  --------  --------  --------  --------
+                                                               bm_consistency         2       7.9      4.36    0.0528
+                                                               bm_size                1       7.1      0.01    0.9191
+                                                               jar_nojar              1       7.2      2.29    0.1724
+                                                               baby_gender            1       6.0      0.89    0.3823
+                                                               diaper_size            1       6.0     11.58    0.0144
+
+
+                                                                                 The Jenner System                                                                                 2
+
+------------------------------------------------------------------------------------ spot=12 -------------------------------------------------------------------------------------
+                                                                                The Mixed Procedure
+                                                                                 Model Information               
+
+                                                                   Data Set                           WORK.SUBSET
+                                                                   Dependent Variable                           r
+                                                                   Covariance Structure       Variance Components
+                                                                   Subject Effect                        panelist
+                                                                   Estimation Method                         REML
+                                                                   Residual Variance Method               Profile
+                                                                   Fixed Effects SE Method          Kenward-Roger
+                                                                   Degrees of Freedom Method        Kenward-Roger
+
+                                                                              Class Level Information            
+
+                                                                   Class             Levels  Values              
+                                                                   --------------  --------  --------------------
+                                                                   panelist              10  1 2 3 4 5 6 7 8 9 10
+                                                                   bm_consistency         3  pasty soft runny    
+                                                                   bm_size                2  small large         
+                                                                   jar_nojar              2  jar nojar           
+                                                                   baby_gender            2  M F                 
+                                                                   diaper_size            2  3 4                 
+
+                                                                                     Dimensions            
+
+                                                                         Covariance Parameters            2
+                                                                         Columns in X                    12
+                                                                         Columns in Z per Subject         1
+                                                                         Subjects                        10
+                                                                         Max Obs per Subject              2
+
+                                                                              Number of Observations          
+
+                                                                     Number of Observations Read            20
+                                                                     Number of Observations Used            20
+                                                                     Number of Observations Not Used         0
+
+                                                                                 Iteration History                 
+
+                                                                Iteration  Evaluations  -2 Res Log Like   Criterion
+                                                                ---------  -----------  ---------------  ----------
+                                                                        0            1      97.90435325            
+                                                                        1            2      95.07250551  0.00009943
+                                                                        2            1      95.06881120  0.00000048
+                                                                        3            1      95.06879399  0.00000000
+
+                                                                             Convergence criteria met.
+
+
+                                                                           Covariance Parameter Estimates
+
+                                                                           Cov Parm   Subject   Estimate
+                                                                           ---------  --------  --------
+                                                                           Intercept  panelist   27.7347
+                                                                           Residual              19.9836
+
+                                                                                   Fit Statistics          
+
+                                                                         -2 Res Log Likelihood         95.1
+                                                                         AIC (Smaller is Better)       99.1
+                                                                         AICC (Smaller is Better)     100.3
+                                                                         BIC (Smaller is Better)       99.7
+
+                                                                           Type 3 Tests of Fixed Effects             
+
+                                                               Effect            Num DF    Den DF   F Value    Pr > F
+                                                               --------------  --------  --------  --------  --------
+                                                               bm_consistency         2       7.7      0.85    0.4654
+                                                               bm_size                1       6.9      0.02    0.9002
+                                                               jar_nojar              1       7.1      1.95    0.2042
+                                                               baby_gender            1       6.0      0.19    0.6777
+                                                               diaper_size            1       6.0     13.88    0.0098
+
+
+                                                                                 The Jenner System                                                                                 3
+
+------------------------------------------------------------------------------------ spot=15 -------------------------------------------------------------------------------------
+                                                                                The Mixed Procedure
+                                                                                 Model Information               
+
+                                                                   Data Set                           WORK.SUBSET
+                                                                   Dependent Variable                           r
+                                                                   Covariance Structure       Variance Components
+                                                                   Subject Effect                        panelist
+                                                                   Estimation Method                         REML
+                                                                   Residual Variance Method               Profile
+                                                                   Fixed Effects SE Method          Kenward-Roger
+                                                                   Degrees of Freedom Method        Kenward-Roger
+
+                                                                              Class Level Information            
+
+                                                                   Class             Levels  Values              
+                                                                   --------------  --------  --------------------
+                                                                   panelist              10  1 2 3 4 5 6 7 8 9 10
+                                                                   bm_consistency         3  pasty soft runny    
+                                                                   bm_size                2  small large         
+                                                                   jar_nojar              2  jar nojar           
+                                                                   baby_gender            2  M F                 
+                                                                   diaper_size            2  3 4                 
+
+                                                                                     Dimensions            
+
+                                                                         Covariance Parameters            2
+                                                                         Columns in X                    12
+                                                                         Columns in Z per Subject         1
+                                                                         Subjects                        10
+                                                                         Max Obs per Subject              2
+
+                                                                              Number of Observations          
+
+                                                                     Number of Observations Read            20
+                                                                     Number of Observations Used            20
+                                                                     Number of Observations Not Used         0
+
+                                                                                 Iteration History                 
+
+                                                                Iteration  Evaluations  -2 Res Log Like   Criterion
+                                                                ---------  -----------  ---------------  ----------
+                                                                        0            1     102.48103853            
+                                                                        1            2      96.54355689  0.00084171
+                                                                        2            1      96.50960314  0.00003085
+                                                                        3            1      96.50845416  0.00000005
+                                                                        4            1      96.50845239  0.00000000
+
+                                                                             Convergence criteria met.
+
+
+                                                                           Covariance Parameter Estimates
+
+                                                                           Cov Parm   Subject   Estimate
+                                                                           ---------  --------  --------
+                                                                           Intercept  panelist   52.5958
+                                                                           Residual              16.4045
+
+                                                                                   Fit Statistics          
+
+                                                                         -2 Res Log Likelihood         96.5
+                                                                         AIC (Smaller is Better)      100.5
+                                                                         AICC (Smaller is Better)     101.7
+                                                                         BIC (Smaller is Better)      101.1
+
+                                                                           Type 3 Tests of Fixed Effects             
+
+                                                               Effect            Num DF    Den DF   F Value    Pr > F
+                                                               --------------  --------  --------  --------  --------
+                                                               bm_consistency         2       7.4      3.76    0.0748
+                                                               bm_size                1       6.4      0.76    0.4159
+                                                               jar_nojar              1       7.1      4.26    0.0776
+                                                               baby_gender            1       6.0      0.02    0.8969
+                                                               diaper_size            1       6.0      9.46    0.0218
+
+
+                                                                                 The Jenner System                                                                                 4
+
+------------------------------------------------------------------------------------ spot=22 -------------------------------------------------------------------------------------
+                                                                                The Mixed Procedure
+                                                                                 Model Information               
+
+                                                                   Data Set                           WORK.SUBSET
+                                                                   Dependent Variable                           r
+                                                                   Covariance Structure       Variance Components
+                                                                   Subject Effect                        panelist
+                                                                   Estimation Method                         REML
+                                                                   Residual Variance Method               Profile
+                                                                   Fixed Effects SE Method          Kenward-Roger
+                                                                   Degrees of Freedom Method        Kenward-Roger
+
+                                                                              Class Level Information            
+
+                                                                   Class             Levels  Values              
+                                                                   --------------  --------  --------------------
+                                                                   panelist              10  1 2 3 4 5 6 7 8 9 10
+                                                                   bm_consistency         3  pasty soft runny    
+                                                                   bm_size                2  small large         
+                                                                   jar_nojar              2  jar nojar           
+                                                                   baby_gender            2  M F                 
+                                                                   diaper_size            2  3 4                 
+
+                                                                                     Dimensions            
+
+                                                                         Covariance Parameters            2
+                                                                         Columns in X                    12
+                                                                         Columns in Z per Subject         1
+                                                                         Subjects                        10
+                                                                         Max Obs per Subject              2
+
+                                                                              Number of Observations          
+
+                                                                     Number of Observations Read            20
+                                                                     Number of Observations Used            20
+                                                                     Number of Observations Not Used         0
+
+                                                                                 Iteration History                 
+
+                                                                Iteration  Evaluations  -2 Res Log Like   Criterion
+                                                                ---------  -----------  ---------------  ----------
+                                                                        0            1      95.40975713            
+                                                                        1            2      89.79924199  0.00031234
+                                                                        2            1      89.78822183  0.00000420
+                                                                        3            1      89.78808210  0.00000000
+
+                                                                             Convergence criteria met.
+
+
+                                                                           Covariance Parameter Estimates
+
+                                                                           Cov Parm   Subject   Estimate
+                                                                           ---------  --------  --------
+                                                                           Intercept  panelist   30.0746
+                                                                           Residual              10.0538
+
+                                                                                   Fit Statistics          
+
+                                                                         -2 Res Log Likelihood         89.8
+                                                                         AIC (Smaller is Better)       93.8
+                                                                         AICC (Smaller is Better)      95.0
+                                                                         BIC (Smaller is Better)       94.4
+
+                                                                           Type 3 Tests of Fixed Effects             
+
+                                                               Effect            Num DF    Den DF   F Value    Pr > F
+                                                               --------------  --------  --------  --------  --------
+                                                               bm_consistency         2       7.4     13.31    0.0035
+                                                               bm_size                1       6.5      1.85    0.2189
+                                                               jar_nojar              1       7.1     17.07    0.0043
+                                                               baby_gender            1       6.0      0.23    0.6459
+                                                               diaper_size            1       6.0     14.56    0.0088
+
+                                                                                 The Jenner System                                                                                 5
+
+                                                                                        Num
+                                                       Obs    spot    Effect             DF      DenDF     FValue       ProbF
+
+                                                         5      1     diaper_size        1     6.02035    11.5798    0.014369
+                                                        10     12     diaper_size        1     6.01055    13.8826    0.009752
+                                                        15     15     diaper_size        1     5.99728     9.4612    0.021789
+                                                        16     22     bm_consistency     2     7.39474    13.3136    0.003542
+                                                        18     22     jar_nojar          1     7.06444    17.0658    0.004312
+                                                        20     22     diaper_size        1     5.98695    14.5646    0.008834
+
