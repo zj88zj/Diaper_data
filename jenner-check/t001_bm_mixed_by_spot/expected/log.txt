@@ -1,0 +1,186 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Adapted from Color_diaper/BM Analysis.sas: the Excel import is replaced by
+5             a small simulated table with the same column names; everything from the
+6             spot-reshaping DATA step through the R results table is the author's code (the RTF table macro and graphics are left out). */
+7          options nofmterr ls = 180 ps=80 nodate pageno=1;
+NOTE: Option LS changed to 180.
+NOTE: Option PS changed to 80.
+8
+9          data bm;
+10           length bm_urine $12;
+11           array r(80) r1-r80; array g(80) g1-g80; array b(80) b1-b80;
+12           call streaminit(42);
+13           do panelist__ = 1 to 8;
+14             do c = 1 to 3;
+15               if c = 1 then bm_urine = 'BM';
+16               else if c = 2 then bm_urine = 'Urine';
+17               else bm_urine = 'Clean Diaper';
+18               do i = 1 to 80;
+19                 r(i) = 100 + 20*(c=1) + 5*panelist__ + rand('normal',0,5);
+20                 g(i) = 90 + 15*(c=1) + 3*panelist__ + rand('normal',0,5);
+21                 b(i) = 80 + 10*(c=2) + 4*panelist__ + rand('normal',0,5);
+22               end;
+23               output;
+24             end;
+25           end;
+26           drop c i;
+27         run;
+
+NOTE: The data set WORK.BM has 24 observations and 242 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+28
+29         data use;
+30          set bm;
+31          array rval(80) r1-r80;
+32          array gval(80) g1-g80;
+33          array bval(80) b1-b80;
+34           do spot = 1 to 4; /* 1 to 80 in the original; 4 spots keeps the sample under the 100-row cap */
+35             r = rval(spot);
+36         	g = gval(spot);
+37         	b = bval(spot);
+38         	output;
+39           end;
+40          drop r1-r80 g1-g80 b1-b80;
+41         run;
+
+NOTE: There were 24 observations read from the data set WORK.BM.
+NOTE: The data set WORK.USE has 96 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+42
+43         data use;
+44         set use;
+45         where r < 100000 and g < 100000 and b < 100000 and bm_urine ^= 'blank';
+46             bm_urine = lowcase(bm_urine);
+47             panelist = input(panelist__, $12.);
+48         if panelist__ = . and bm_urine = 'clean diaper' then panelist = '111111';
+49         drop panelist__;
+50         run;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      47:22
+
+NOTE: There were 96 observations read from the data set WORK.USE.
+      WHERE (r<100000) and (g<100000) and (b<100000) and (bm_urine not = 'blank');
+NOTE: The data set WORK.USE has 96 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+51
+52         proc sort data= use; by spot;run;
+NOTE: There were 96 observations read from the data set WORK.USE.
+NOTE: The data set WORK.USE has 96 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53         proc mixed data = use order=data;
+54           by spot;
+55           class panelist bm_urine;
+56           model r = bm_urine/ ddfm=kr;
+57           random intercept / subject=panelist;
+58           lsmeans bm_urine / pdiff;
+59           ods output lsmeans=ls_r diffs=diffs_r tests3=tests_r;
+60         run;
+NOTE: Convergence criteria met.
+NOTE: Convergence criteria met.
+NOTE: Convergence criteria met.
+NOTE: Convergence criteria met.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+61
+62         proc sort data= ls_r; by spot bm_urine;run;
+NOTE: There were 12 observations read from the data set WORK.LS_R.
+NOTE: The data set WORK.LS_R has 12 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         *** Table of R results ***;
+65         data diffs_r;
+66          set diffs_r;
+67          where BM_Urine = 'bm';
+68          run;
+
+NOTE: There were 8 observations read from the data set WORK.DIFFS_R.
+      WHERE BM_Urine='bm';
+NOTE: The data set WORK.DIFFS_R has 8 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+69
+70         proc sort data = diffs_r; by spot _bm_urine; run;
+NOTE: There were 8 observations read from the data set WORK.DIFFS_R.
+NOTE: The data set WORK.DIFFS_R has 8 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71         data rtable;
+72           merge ls_r(keep=spot bm_urine estimate stderr rename = (bm_urine = _bm_urine))
+73                 diffs_r(keep=spot _bm_urine estimate probt rename=(estimate=diff));
+74           by spot _bm_urine;
+75           upper=estimate+stderr;
+76           lower=estimate-stderr;
+77           if probt<0.05 and probt^=. then label=upper*1.15;
+78         run;
+
+NOTE: There were 12 observations read from the data set WORK.LS_R.
+NOTE: There were 8 observations read from the data set WORK.DIFFS_R.
+NOTE: The data set WORK.RTABLE has 12 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+79
+80         data tests_r;
+81          set tests_r;
+82          if probf < 0.05 then pvalue=0.05;
+83           else pvalue=0.8;
+84           run;
+
+NOTE: There were 4 observations read from the data set WORK.TESTS_R.
+NOTE: The data set WORK.TESTS_R has 4 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+85
+86         proc print data=rtable; run;
+
+NOTE: There were 12 observations read from the data set WORK.RTABLE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87         proc print data=tests_r; run;
+
+NOTE: There were 4 observations read from the data set WORK.TESTS_R.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

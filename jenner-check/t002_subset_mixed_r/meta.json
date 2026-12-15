@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_subset_mixed_r",
+  "source_file": "Color_diaper/BM Analysis.sas",
+  "source_blob_sha": "8062a0f1288ce175fc0083bc5b1a16018a00a5d6",
+  "source_commit": "30e33fb9a9a56b888a5fabe207389e88b90970ed",
+  "notes": "Subset analysis: PROC MIXED for R with five classification effects by spot; prepared table simulated with the same column names"
+}
